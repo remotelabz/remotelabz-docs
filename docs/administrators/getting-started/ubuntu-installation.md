@@ -17,15 +17,13 @@ There is two deployment modes :
 - **Single server :** only one computer if you want to use the Front and the Worker on the same server
 - **Multi-server :** if you want to separate your Front and your Worker.
 
-!!! note
-    The version 2.5 beta for Ubuntu 26.04 LTS Server is available on branch dev from August 21, 2026
-
 ### Hardware
 
 To install both the Front and the Worker on the same device, the minimum requirement is 
 
-- a hard disk of at least 30 Go for the system
-- 2 Go of RAM
+- a hard disk of at least 100 GB for the system
+    - If you want to upload very large image of device, you need more disk space. Otherwise we can use only 35 GB for the system
+- 2 GB of RAM
 - 1 CPU
 - LVM volume management
 - 2 logicals volumes for /opt and /var/lib/lxc. The size depends of the maximum number of VM and containers you want to run and image and iso to store.
