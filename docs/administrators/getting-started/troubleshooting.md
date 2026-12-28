@@ -85,10 +85,27 @@ sudo chown :remotelabz-worker /var/lib/lxc
 sudo chmod g+w /var/lib/lxc
 ```
 
+## Message not consume
 
+You have to check your config/packages/messenger.yaml configuration. On a worker, you have to have the line :
 
+For a worker: 
+```bash
+      messages_worker1:
+            binding_keys: [YOUR_WORKER_1_IP]
+```
+or
+```bash
+      messages_worker2:
+            binding_keys: [YOUR_WORKER_2_IP]
+```
 
+For the Front
+```bash
+      messages_worker1:
+            binding_keys: [YOUR_WORKER_1_IP]
+      messages_worker2:
+            binding_keys: [YOUR_WORKER_2_IP]
+```
 
-    
-
-
+The remotelabz-worker.service must be restart or remotelabz.service and you have to clear your symfony cache.
